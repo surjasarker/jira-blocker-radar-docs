@@ -17,7 +17,8 @@ Using the signed-in user's own permissions (`api.asUser()`), the app reads only 
 
 ## Data Storage & Retention
 
-- Computed project scan summaries (up to 60 blockers, 25 owner totals, 25 cross-project rows, and 10 cycle entries) are stored inside your tenant's **Atlassian Forge Key-Value Storage** (`storage:app`).
+- **Zero personal data is stored.** Cached project scan summaries inside your tenant's **Atlassian Forge Key-Value Storage** (`storage:app`) contain only non-personal issue keys, statuses, severities, counts, cross-project keys, cycle paths, and health scores.
+- Assignee display names are fetched **live in memory on demand** via `api.asUser()` to display blocker ownership and leaderboards in your browser — they are **never persisted** in Forge KVS or any database.
 - Full CSV exports are generated on demand in memory and returned directly to the requesting user's browser — they are not persisted in storage.
 - No Jira data ever leaves Atlassian Cloud infrastructure.
 - Data resides in your Atlassian site's configured data residency region and is deleted by Atlassian when the app is uninstalled according to Forge lifecycle rules.
